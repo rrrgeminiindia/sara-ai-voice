@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Apex Law Firm - Callbacks</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Public+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-bright": "#faf9fa", "primary-fixed-dim": "#b1c5ff", "error-container": "#ffdad6", "tertiary-fixed": "#f9e37a", tertiary: "#6d5e00", "inverse-primary": "#b1c5ff", "primary-fixed": "#d9e2ff", "on-tertiary-fixed-variant": "#524600", "secondary-fixed-dim": "#c2c7cc", "on-error": "#ffffff", "on-background": "#1b1c1d", "tertiary-container": "#bfab49", "secondary-container": "#dfe3e8", "on-error-container": "#93000a", "on-primary-fixed-variant": "#00419d", "on-tertiary": "#ffffff", "on-primary": "#ffffff", "surface-container-highest": "#e3e2e3", "surface-tint": "#2259bf", "on-tertiary-fixed": "#211b00", "surface-container": "#efedee", "inverse-on-surface": "#f2f0f1", "primary-container": "#3366cc", secondary: "#5a5f63", "secondary-fixed": "#dfe3e8", "on-secondary": "#ffffff", error: "#ba1a1a", "tertiary-fixed-dim": "#dcc661", surface: "#faf9fa", background: "#faf9fa", primary: "#094cb2", "on-tertiary-container": "#4a3f00", "on-secondary-container": "#606569", "on-primary-container": "#e7ebff", "surface-variant": "#e3e2e3", "on-surface": "#1b1c1d", "inverse-surface": "#303031", "on-secondary-fixed-variant": "#42474b", "surface-container-high": "#e9e8e9", outline: "#737784", "surface-container-lowest": "#ffffff", "on-secondary-fixed": "#171c20", "outline-variant": "#c3c6d5", "on-primary-fixed": "#001946", "surface-container-low": "#f5f3f4", "on-surface-variant": "#434653", "surface-dim": "#dbdadb"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, fontFamily: {headline: ["Noto Serif"], display: ["Noto Serif"], body: ["Inter"], label: ["Public Sans"]}, fontSize: {}}}};</script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            font-family: theme('fontFamily.body');
+        }
+        h1, h2, h3, h4, h5, h6, .font-headline {
+            font-family: theme('fontFamily.headline');
+        }
+        
+        /* Modal Transition */
+        .modal-overlay {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            transform: scale(0.95) translateY(10px);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (from JSON blueprint) -->
+<nav class="fixed left-0 top-0 h-full flex flex-col p-6 z-50 bg-surface dark:bg-surface-dim docked left-0 h-screen w-72 shadow-sm border-r border-outline-variant/30">
+<!-- Brand -->
+<div class="mb-10 flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline font-bold text-xl">
+                A
+            </div>
+<div>
+<h1 class="font-headline text-2xl font-bold text-on-surface dark:text-on-surface-variant">Apex Law Firm</h1>
+<p class="font-body text-body-md text-on-surface-variant text-sm">Sara: Active</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg font-body" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg font-body" href="#">
+<span class="material-symbols-outlined" data-icon="phone_in_talk">phone_in_talk</span>
+                Calls
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg font-body" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+                Clients
+            </a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold font-body scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="call_back" style="font-variation-settings: 'FILL' 1;">regulatory_logo_uk_ukca</span>
+                Callbacks
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg font-body" href="#">
+<span class="material-symbols-outlined" data-icon="error">error</span>
+                Urgent Matters
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg font-body" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+                Sara Agent
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg font-body" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+                Knowledge Base
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg font-body mt-auto" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Admin
+            </a>
+</div>
+<div class="mt-6">
+<button class="w-full py-3 px-4 bg-primary text-on-primary rounded-lg font-body font-medium hover:bg-surface-tint transition-colors shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+                 Schedule Call
+             </button>
+</div>
+</nav>
+<!-- TopAppBar (from JSON blueprint) -->
+<header class="fixed top-0 right-0 left-72 h-16 flex justify-between items-center px-8 z-40 bg-surface-bright/80 backdrop-blur-md dark:bg-surface-dim">
+<div class="flex items-center gap-6 font-body text-label-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Analytics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Reports</a>
+</div>
+<div class="flex items-center gap-4 text-primary dark:text-primary-fixed-dim">
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-surface-container-high rounded-full p-2 transition-colors text-on-surface-variant flex items-center gap-2">
+<img class="h-8 w-8 rounded-full object-cover" data-alt="A professional headshot of a lawyer in a light, warm-toned office environment. The lighting is soft and natural, emphasizing a trustworthy and sophisticated demeanor. Earthy tones and minimal background details align with the Sahara warm minimalism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC98yMbeFsAYGC2QHOaj5fawJNJiLxyMLxkwcp_qp7Uq8JBtSp0sILxV-BPiEzURGg_-oZr4nZixOi5f4Gy7jOUIWSHK9h3tHjx0KZW7XC9gzj6qSCSx2loWy2YvwnpUnXakKpt6jDm2Sxn0BqF8ukk_1RQeDy5HhAnI_H5MGf0sVGcwJyIL7JGH5pClg30v2CqbGXVzTdqFN86ecPk63TLPj0410z1wLpe5Gb7wTTizY5_GOFip6kF"/>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-72 pt-24 px-8 pb-12 w-full flex flex-col gap-8">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-4">
+<div>
+<h2 class="font-headline text-4xl font-semibold tracking-tight text-on-surface mb-2">Callbacks Management</h2>
+<p class="font-body text-on-surface-variant">Review and action outstanding client inquiries.</p>
+</div>
+<div class="flex items-center gap-3 bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/40">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-body w-48 text-on-surface placeholder:text-outline p-0" placeholder="Search callbacks..." type="text"/>
+</div>
+</div>
+<!-- Summary Cards (Bento Grid Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Pending -->
+<div class="bg-surface-container-low p-6 md:p-8 rounded-xl border border-outline-variant/30 flex flex-col gap-4 relative overflow-hidden group hover:shadow-[0_2px_16px_rgba(58,48,42,0.04)] transition-all">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed/20 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+<div class="flex items-center justify-between z-10">
+<h3 class="font-headline text-xl text-on-surface-variant">Pending</h3>
+<div class="h-10 w-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">hourglass_empty</span>
+</div>
+</div>
+<div class="z-10 mt-auto">
+<span class="font-headline text-5xl font-bold text-on-surface">24</span>
+<p class="font-body text-sm text-on-surface-variant mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-tertiary">arrow_upward</span>
+                        3 added in last hour
+                    </p>
+</div>
+</div>
+<!-- Urgent -->
+<div class="bg-surface-container-low p-6 md:p-8 rounded-xl border border-tertiary-container/30 flex flex-col gap-4 relative overflow-hidden group hover:shadow-[0_2px_16px_rgba(58,48,42,0.04)] transition-all">
+<div class="absolute top-0 right-0 w-32 h-32 bg-error-container/40 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+<div class="flex items-center justify-between z-10">
+<h3 class="font-headline text-xl text-tertiary">Urgent Matters</h3>
+<div class="h-10 w-10 rounded-full bg-error-container text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+<div class="z-10 mt-auto">
+<span class="font-headline text-5xl font-bold text-tertiary">5</span>
+<p class="font-body text-sm text-tertiary/80 mt-2">Require immediate attention</p>
+</div>
+</div>
+<!-- Completed Today -->
+<div class="bg-surface-container-low p-6 md:p-8 rounded-xl border border-outline-variant/30 flex flex-col gap-4 relative overflow-hidden group hover:shadow-[0_2px_16px_rgba(58,48,42,0.04)] transition-all">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-fixed/30 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+<div class="flex items-center justify-between z-10">
+<h3 class="font-headline text-xl text-on-surface-variant">Completed Today</h3>
+<div class="h-10 w-10 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+</div>
+<div class="z-10 mt-auto">
+<span class="font-headline text-5xl font-bold text-on-surface">12</span>
+<p class="font-body text-sm text-on-surface-variant mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary">trending_up</span>
+                        +15% vs yesterday
+                    </p>
+</div>
+</div>
+</div>
+<!-- Callbacks Table List -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 overflow-hidden shadow-[0_2px_16px_rgba(58,48,42,0.04)] mt-4">
+<div class="px-6 py-4 border-b border-outline-variant/30 flex justify-between items-center bg-surface-bright/50">
+<h3 class="font-headline text-xl font-semibold text-on-surface">Active Callbacks</h3>
+<div class="flex gap-2">
+<button class="text-sm font-body font-medium text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 px-3 py-1.5 rounded-md hover:bg-surface-container">
+<span class="material-symbols-outlined text-[18px]">filter_list</span> Filter
+                     </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/30 bg-surface-container-low/50 font-body text-sm text-on-surface-variant">
+<th class="py-4 px-6 font-medium w-12">Priority</th>
+<th class="py-4 px-6 font-medium">Client Name</th>
+<th class="py-4 px-6 font-medium">Matter Category</th>
+<th class="py-4 px-6 font-medium">Wait Time</th>
+<th class="py-4 px-6 font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body text-sm divide-y divide-outline-variant/20">
+<!-- Urgent Row 1 -->
+<tr class="hover:bg-surface-container-lowest/80 transition-colors border-l-4 border-l-tertiary relative group">
+<td class="py-4 px-6 pl-5">
+<span class="inline-flex items-center justify-center bg-error-container text-error rounded-full p-1.5" title="Urgent">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</span>
+</td>
+<td class="py-4 px-6">
+<p class="font-semibold text-on-surface">Eleanor Vance</p>
+<p class="text-xs text-on-surface-variant mt-0.5">+1 (555) 019-2834</p>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-on-surface text-xs font-medium border border-outline-variant/20">Criminal Defense</span>
+</td>
+<td class="py-4 px-6">
+<p class="text-tertiary font-medium">4 hrs 12 mins</p>
+<p class="text-xs text-on-surface-variant mt-0.5">Today, 9:15 AM</p>
+</td>
+<td class="py-4 px-6 text-right space-x-2">
+<button class="px-4 py-2 border border-outline-variant text-on-surface rounded-lg hover:bg-surface-container hover:border-outline transition-colors text-xs font-medium inline-flex items-center gap-1">
+                                    View Intake
+                                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg hover:bg-surface-tint transition-colors text-xs font-medium inline-flex items-center gap-1 shadow-sm" onclick="openModal('Eleanor Vance')">
+<span class="material-symbols-outlined text-[16px]">check</span> Mark Complete
+                                </button>
+</td>
+</tr>
+<!-- Urgent Row 2 -->
+<tr class="hover:bg-surface-container-lowest/80 transition-colors border-l-4 border-l-tertiary relative group">
+<td class="py-4 px-6 pl-5">
+<span class="inline-flex items-center justify-center bg-error-container text-error rounded-full p-1.5" title="Urgent">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</span>
+</td>
+<td class="py-4 px-6">
+<p class="font-semibold text-on-surface">Arthur Pendelton</p>
+<p class="text-xs text-on-surface-variant mt-0.5">+1 (555) 837-1122</p>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-on-surface text-xs font-medium border border-outline-variant/20">Family Law</span>
+</td>
+<td class="py-4 px-6">
+<p class="text-tertiary font-medium">3 hrs 45 mins</p>
+<p class="text-xs text-on-surface-variant mt-0.5">Today, 9:42 AM</p>
+</td>
+<td class="py-4 px-6 text-right space-x-2">
+<button class="px-4 py-2 border border-outline-variant text-on-surface rounded-lg hover:bg-surface-container hover:border-outline transition-colors text-xs font-medium inline-flex items-center gap-1">
+                                    View Intake
+                                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg hover:bg-surface-tint transition-colors text-xs font-medium inline-flex items-center gap-1 shadow-sm" onclick="openModal('Arthur Pendelton')">
+<span class="material-symbols-outlined text-[16px]">check</span> Mark Complete
+                                </button>
+</td>
+</tr>
+<!-- Standard Row 1 -->
+<tr class="hover:bg-surface-container-lowest/80 transition-colors border-l-4 border-transparent">
+<td class="py-4 px-6 pl-5">
+<span class="inline-flex items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-1.5" title="Standard">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+</span>
+</td>
+<td class="py-4 px-6">
+<p class="font-medium text-on-surface">Sophia Martinez</p>
+<p class="text-xs text-on-surface-variant mt-0.5">+1 (555) 443-9090</p>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-on-surface text-xs font-medium border border-outline-variant/20">Estate Planning</span>
+</td>
+<td class="py-4 px-6">
+<p class="text-on-surface">2 hrs 10 mins</p>
+<p class="text-xs text-on-surface-variant mt-0.5">Today, 11:17 AM</p>
+</td>
+<td class="py-4 px-6 text-right space-x-2">
+<button class="px-4 py-2 border border-outline-variant text-on-surface rounded-lg hover:bg-surface-container hover:border-outline transition-colors text-xs font-medium inline-flex items-center gap-1">
+                                    View Intake
+                                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg hover:bg-surface-tint transition-colors text-xs font-medium inline-flex items-center gap-1 shadow-sm" onclick="openModal('Sophia Martinez')">
+<span class="material-symbols-outlined text-[16px]">check</span> Mark Complete
+                                </button>
+</td>
+</tr>
+<!-- Standard Row 2 -->
+<tr class="hover:bg-surface-container-lowest/80 transition-colors border-l-4 border-transparent">
+<td class="py-4 px-6 pl-5">
+<span class="inline-flex items-center justify-center bg-surface-container text-on-surface-variant rounded-full p-1.5" title="Standard">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+</span>
+</td>
+<td class="py-4 px-6">
+<p class="font-medium text-on-surface">Marcus Thorne</p>
+<p class="text-xs text-on-surface-variant mt-0.5">+1 (555) 212-7788</p>
+</td>
+<td class="py-4 px-6">
+<span class="px-2.5 py-1 bg-surface-container rounded-md text-on-surface text-xs font-medium border border-outline-variant/20">Corporate</span>
+</td>
+<td class="py-4 px-6">
+<p class="text-on-surface">45 mins</p>
+<p class="text-xs text-on-surface-variant mt-0.5">Today, 12:42 PM</p>
+</td>
+<td class="py-4 px-6 text-right space-x-2">
+<button class="px-4 py-2 border border-outline-variant text-on-surface rounded-lg hover:bg-surface-container hover:border-outline transition-colors text-xs font-medium inline-flex items-center gap-1">
+                                    View Intake
+                                </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg hover:bg-surface-tint transition-colors text-xs font-medium inline-flex items-center gap-1 shadow-sm" onclick="openModal('Marcus Thorne')">
+<span class="material-symbols-outlined text-[16px]">check</span> Mark Complete
+                                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-outline-variant/30 bg-surface-bright flex justify-between items-center text-sm font-body text-on-surface-variant">
+<span>Showing 4 of 24 pending callbacks</span>
+<div class="flex items-center gap-2">
+<button class="p-1 rounded hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Confirmation Modal Overlay -->
+<div class="modal-overlay fixed inset-0 z-[100] flex items-center justify-center bg-on-background/20 backdrop-blur-sm p-4" id="completionModal">
+<!-- Modal Content -->
+<div class="modal-content bg-surface-container-lowest rounded-xl shadow-[0_4px_24px_rgba(58,48,42,0.1)] max-w-md w-full overflow-hidden border border-outline-variant/30">
+<div class="p-8">
+<div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-[24px]">task_alt</span>
+</div>
+<h3 class="font-headline text-2xl font-bold text-on-surface mb-2">Mark callback complete?</h3>
+<p class="font-body text-on-surface-variant text-base mb-8">
+                    You are about to mark the callback for <strong class="text-on-surface font-semibold" id="modalClientName">Client Name</strong> as completed. This will remove it from the pending queue.
+                </p>
+<div class="flex gap-4 justify-end">
+<button class="px-6 py-2.5 border border-outline-variant text-on-surface font-body font-medium rounded-lg hover:bg-surface-container transition-colors" onclick="closeModal()">
+                        Cancel
+                    </button>
+<button class="px-6 py-2.5 bg-primary text-on-primary font-body font-medium rounded-lg hover:bg-surface-tint transition-colors shadow-sm" onclick="confirmCompletion()">
+                        Confirm Completion
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+        // Modal Logic
+        const modal = document.getElementById('completionModal');
+        const modalClientName = document.getElementById('modalClientName');
+        let currentClientRow = null;
+
+        function openModal(clientName) {
+            modalClientName.textContent = clientName;
+            modal.classList.add('active');
+            // Prevent body scroll
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            // Restore body scroll
+            document.body.style.overflow = '';
+        }
+
+        function confirmCompletion() {
+            // In a real app, this would make an API call
+            closeModal();
+            // Optional: show a toast notification here
+        }
+
+        // Close modal on click outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+    </script>
+</body></html>

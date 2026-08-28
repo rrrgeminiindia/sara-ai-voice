@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# settings file (contains API keys!)
+settings.json
+
+# next.js build output
+.next/
+out/
+
+# environment variables (contains API keys!)
+.env
+.env.local
+.env.production
+.env*.local
+
+# debug logs
+npm-debug.log*
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# misc
+*.tsbuildinfo

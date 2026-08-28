@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-page: #FAFAF8;
+  --bg-card: #FFFFFF;
+  --border: #E5E7EB;
+  --text-primary: #1A1A2E;
+  --text-secondary: #6B7280;
+  --accent-navy: #1E3A5F;
+  --accent-navy-light: #EEF2F7;
+  --status-urgent: #DC2626;
+  --status-pending: #D97706;
+  --status-complete: #059669;
+  --status-inactive: #9CA3AF;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Custom utilities */
+@layer utilities {
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150;
+  }
+  .sidebar-link-active {
+    @apply bg-navy-light text-navy border-l-3 border-navy;
+  }
+  .sidebar-link-inactive {
+    @apply text-gray-600 hover:bg-gray-100 hover:text-gray-900;
+  }
+  .card {
+    @apply bg-white rounded-card border border-border-custom shadow-card;
+  }
+  .card-hover {
+    @apply hover:shadow-card-hover transition-shadow duration-200;
+  }
+  .page-title {
+    @apply text-2xl font-semibold text-charcoal;
+  }
+  .page-subtitle {
+    @apply text-sm text-muted mt-1;
+  }
+}

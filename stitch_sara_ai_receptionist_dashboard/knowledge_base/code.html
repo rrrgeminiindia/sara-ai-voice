@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Knowledge Base - Apex Law Firm</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Public+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-bright": "#faf9fa", "primary-fixed-dim": "#b1c5ff", "error-container": "#ffdad6", "tertiary-fixed": "#f9e37a", tertiary: "#6d5e00", "inverse-primary": "#b1c5ff", "primary-fixed": "#d9e2ff", "on-tertiary-fixed-variant": "#524600", "secondary-fixed-dim": "#c2c7cc", "on-error": "#ffffff", "on-background": "#1b1c1d", "tertiary-container": "#bfab49", "secondary-container": "#dfe3e8", "on-error-container": "#93000a", "on-primary-fixed-variant": "#00419d", "on-tertiary": "#ffffff", "on-primary": "#ffffff", "surface-container-highest": "#e3e2e3", "surface-tint": "#2259bf", "on-tertiary-fixed": "#211b00", "surface-container": "#efedee", "inverse-on-surface": "#f2f0f1", "primary-container": "#3366cc", secondary: "#5a5f63", "secondary-fixed": "#dfe3e8", "on-secondary": "#ffffff", error: "#ba1a1a", "tertiary-fixed-dim": "#dcc661", surface: "#faf9fa", background: "#faf9fa", primary: "#094cb2", "on-tertiary-container": "#4a3f00", "on-secondary-container": "#606569", "on-primary-container": "#e7ebff", "surface-variant": "#e3e2e3", "on-surface": "#1b1c1d", "inverse-surface": "#303031", "on-secondary-fixed-variant": "#42474b", "surface-container-high": "#e9e8e9", outline: "#737784", "surface-container-lowest": "#ffffff", "on-secondary-fixed": "#171c20", "outline-variant": "#c3c6d5", "on-primary-fixed": "#001946", "surface-container-low": "#f5f3f4", "on-surface-variant": "#434653", "surface-dim": "#dbdadb"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, fontFamily: {headline: ["Noto Serif"], display: ["Noto Serif"], body: ["Inter"], label: ["Public Sans"]}, boxShadow: {soft: "0 2px 16px rgba(58, 48, 42, 0.04)"}, fontSize: {}}}};</script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #faf5ee; color: #3a302a; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'EB Garamond', serif; }
+        .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; }
+    </style>
+</head>
+<body class="h-full bg-surface text-on-surface flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full flex flex-col p-6 z-50 bg-surface shadow-sm docked left-0 h-screen w-72 border-r border-outline-variant">
+<div class="mb-8">
+<h1 class="font-headline text-2xl font-bold text-on-surface">Apex Law Firm</h1>
+<p class="text-sm text-on-surface-variant mt-1">Sara: Active</p>
+</div>
+<div class="flex-grow space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body text-body-md">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="phone_in_talk">phone_in_talk</span>
+<span class="font-body text-body-md">Calls</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-body text-body-md">Clients</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="call_back">regulatory_logo_uk_ukca</span>
+<span class="font-body text-body-md">Callbacks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="error">error</span>
+<span class="font-body text-body-md">Urgent Matters</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-body text-body-md">Sara Agent</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="library_books" data-weight="fill" style="font-variation-settings: 'FILL' 1;">library_books</span>
+<span class="font-body text-body-md">Knowledge Base</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body text-body-md">Admin</span>
+</a>
+</div>
+<div class="mt-auto">
+<button class="w-full py-3 px-4 bg-primary text-on-primary rounded-lg font-body font-semibold hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm">
+                Schedule Call
+            </button>
+</div>
+</nav>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-72 h-16 flex justify-between items-center px-8 z-40 bg-surface-bright/80 backdrop-blur-md">
+<div class="flex items-center gap-6">
+<span class="font-headline text-xl font-bold text-on-surface">Apex Law Firm</span>
+<div class="hidden md:flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body text-label-lg" href="#">Analytics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body text-label-lg" href="#">Reports</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-72 mt-16 p-8 lg:p-12 w-full max-w-6xl mx-auto">
+<div class="mb-10">
+<h1 class="font-headline text-4xl lg:text-5xl font-semibold text-on-surface leading-tight tracking-tight">Tell Sara what she should know.</h1>
+<p class="font-body text-on-surface-variant text-lg mt-3 max-w-2xl">Train your agent with plain-language rules, procedures, and firm knowledge.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Input Form -->
+<div class="lg:col-span-1 space-y-6">
+<div class="bg-surface-container-low rounded-xl p-6 shadow-soft border border-outline-variant/60">
+<h2 class="font-headline text-2xl font-medium mb-6">New Entry</h2>
+<form class="space-y-5">
+<div>
+<label class="block font-body text-sm font-medium text-on-surface mb-2" for="knowledge_text">Knowledge Content</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-3 font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" id="knowledge_text" placeholder="e.g., 'If a client asks about family law consultation fees, inform them the initial consultation is $250.'" rows="5"></textarea>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-body text-sm font-medium text-on-surface mb-2" for="entry_type">Type</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-3 font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors appearance-none" id="entry_type">
+<option>Permanent</option>
+<option>Temporary</option>
+</select>
+</div>
+<div>
+<label class="block font-body text-sm font-medium text-on-surface mb-2" for="entry_category">Category</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-3 font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors appearance-none" id="entry_category">
+<option>Pricing</option>
+<option>Procedure</option>
+<option>Policy</option>
+<option>General</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-body text-sm font-medium text-on-surface mb-2" for="effective_date">Effective</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-3 font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" id="effective_date" type="date"/>
+</div>
+<div>
+<label class="block font-body text-sm font-medium text-on-surface mb-2" for="expiry_date">Expiry (Opt)</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-3 font-body text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" id="expiry_date" type="date"/>
+</div>
+</div>
+<button class="w-full mt-4 py-3 px-4 bg-primary text-on-primary rounded-lg font-body font-semibold hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm" type="button">
+                            Add to Knowledge Base
+                        </button>
+</form>
+</div>
+</div>
+<!-- Right Column: Existing Entries -->
+<div class="lg:col-span-2 space-y-6">
+<!-- Filters -->
+<div class="flex items-center justify-between border-b border-outline-variant/60 pb-4">
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container border border-outline-variant rounded-full text-sm font-medium text-on-surface hover:bg-surface-variant transition-colors">All Entries</button>
+<button class="px-4 py-2 border border-outline-variant rounded-full text-sm font-medium text-on-surface-variant hover:bg-surface-container transition-colors">Active</button>
+<button class="px-4 py-2 border border-outline-variant rounded-full text-sm font-medium text-on-surface-variant hover:bg-surface-container transition-colors">Temporary</button>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors w-64" placeholder="Search knowledge..." type="text"/>
+</div>
+</div>
+<!-- List -->
+<div class="space-y-4">
+<!-- Entry Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/60 shadow-soft hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-3">
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container text-xs font-semibold rounded-md uppercase tracking-wider">Pricing</span>
+<span class="px-2 py-1 bg-surface-variant text-on-surface-variant text-xs font-semibold rounded-md uppercase tracking-wider border border-outline-variant/30">Permanent</span>
+<span class="px-2 py-1 bg-[#e8f5e9] text-[#2e7d32] text-xs font-semibold rounded-md uppercase tracking-wider">Active</span>
+</div>
+<div class="flex gap-2">
+<button class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium flex items-center gap-1"><span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span> Edit</button>
+<button class="text-tertiary hover:text-on-tertiary-container transition-colors text-sm font-medium flex items-center gap-1"><span class="material-symbols-outlined text-[18px]" data-icon="block">block</span> Deactivate</button>
+</div>
+</div>
+<p class="font-body text-on-surface text-base leading-relaxed">
+                            "If a client asks about family law consultation fees, inform them the initial consultation is $250. This fee is waived if they retain us within 7 days."
+                        </p>
+<div class="mt-4 text-sm text-on-surface-variant flex items-center gap-4">
+<span>Added: Oct 12, 2023</span>
+<span>Effective: Immediately</span>
+</div>
+</div>
+<!-- Entry Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/60 shadow-soft hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-3">
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-secondary-container text-on-secondary-container text-xs font-semibold rounded-md uppercase tracking-wider">Procedure</span>
+<span class="px-2 py-1 bg-surface-variant text-on-surface-variant text-xs font-semibold rounded-md uppercase tracking-wider border border-outline-variant/30">Temporary</span>
+<span class="px-2 py-1 bg-error-container text-on-error-container text-xs font-semibold rounded-md uppercase tracking-wider">Expired</span>
+</div>
+<div class="flex gap-2">
+<button class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium flex items-center gap-1"><span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span> Edit</button>
+<button class="text-tertiary hover:text-on-tertiary-container transition-colors text-sm font-medium flex items-center gap-1 opacity-50 cursor-not-allowed"><span class="material-symbols-outlined text-[18px]" data-icon="block">block</span> Deactivate</button>
+</div>
+</div>
+<p class="font-body text-on-surface text-base leading-relaxed opacity-70">
+                            "Holiday Hours: Inform callers that the office will be closed from Dec 24th to Jan 2nd. For urgent matters, direct them to email urgent@apexlaw.com."
+                        </p>
+<div class="mt-4 text-sm text-on-surface-variant flex items-center gap-4 opacity-70">
+<span>Added: Dec 1, 2023</span>
+<span>Expired: Jan 3, 2024</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

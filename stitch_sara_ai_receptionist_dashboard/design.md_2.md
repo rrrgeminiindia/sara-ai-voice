@@ -1,0 +1,1 @@
+Generate a futuristic space-inspired dark mode mobile UI with a glowing magenta audio sphere and orchid purple voice waveforms.”

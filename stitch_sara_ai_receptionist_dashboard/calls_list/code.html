@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Calls List - Apex Law Firm</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;family=Public+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-bright": "#faf9fa", "primary-fixed-dim": "#b1c5ff", "error-container": "#ffdad6", "tertiary-fixed": "#f9e37a", tertiary: "#6d5e00", "inverse-primary": "#b1c5ff", "primary-fixed": "#d9e2ff", "on-tertiary-fixed-variant": "#524600", "secondary-fixed-dim": "#c2c7cc", "on-error": "#ffffff", "on-background": "#1b1c1d", "tertiary-container": "#bfab49", "secondary-container": "#dfe3e8", "on-error-container": "#93000a", "on-primary-fixed-variant": "#00419d", "on-tertiary": "#ffffff", "on-primary": "#ffffff", "surface-container-highest": "#e3e2e3", "surface-tint": "#2259bf", "on-tertiary-fixed": "#211b00", "surface-container": "#efedee", "inverse-on-surface": "#f2f0f1", "primary-container": "#3366cc", secondary: "#5a5f63", "secondary-fixed": "#dfe3e8", "on-secondary": "#ffffff", error: "#ba1a1a", "tertiary-fixed-dim": "#dcc661", surface: "#faf9fa", background: "#faf9fa", primary: "#094cb2", "on-tertiary-container": "#4a3f00", "on-secondary-container": "#606569", "on-primary-container": "#e7ebff", "surface-variant": "#e3e2e3", "on-surface": "#1b1c1d", "inverse-surface": "#303031", "on-secondary-fixed-variant": "#42474b", "surface-container-high": "#e9e8e9", outline: "#737784", "surface-container-lowest": "#ffffff", "on-secondary-fixed": "#171c20", "outline-variant": "#c3c6d5", "on-primary-fixed": "#001946", "surface-container-low": "#f5f3f4", "on-surface-variant": "#434653", "surface-dim": "#dbdadb"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, fontFamily: {headline: ["Noto Serif"], display: ["Noto Serif"], body: ["Inter"], label: ["Public Sans"]}, fontSize: {}}}};</script>
+<style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); font-family: theme('fontFamily.body'); }
+        h1, h2, h3, h4, h5, h6 { font-family: theme('fontFamily.headline'); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex text-on-surface bg-background font-body">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full flex flex-col p-6 z-50 bg-surface w-72 border-r border-outline-variant/30">
+<div class="mb-8">
+<h1 class="font-headline text-2xl font-bold text-on-surface">Apex Law Firm</h1>
+<p class="text-sm text-on-surface-variant mt-1 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span> Sara: Active
+            </p>
+</div>
+<ul class="flex flex-col gap-2 flex-grow">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label">Overview</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined fill">phone_in_talk</span>
+<span class="font-label">Calls</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label">Clients</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">regulatory_logo_uk_ukca</span>
+<span class="font-label">Callbacks</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined text-tertiary">error</span>
+<span class="font-label">Urgent Matters</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label">Sara Agent</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">library_books</span>
+<span class="font-label">Knowledge Base</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label">Admin</span>
+</a>
+<button class="mt-4 w-full bg-primary text-on-primary py-3 rounded-lg font-label font-semibold hover:bg-surface-tint transition-colors shadow-sm">
+                Schedule Call
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="ml-72 flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-72 h-16 flex justify-between items-center px-8 z-40 bg-surface-bright/80 backdrop-blur-md">
+<div class="flex items-center gap-6">
+<!-- Navigation Links from JSON -->
+<nav class="hidden md:flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label text-sm" href="#">Analytics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label text-sm" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 mt-16 p-8 overflow-y-auto">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline text-4xl font-semibold text-on-surface mb-2">Inbound Calls</h2>
+<p class="text-on-surface-variant font-label text-sm">Comprehensive log of all interactions handled by Sara AI.</p>
+</div>
+</div>
+<!-- Filters Bento -->
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-4 bg-surface-container-low p-6 rounded-xl border border-outline-variant/50 shadow-sm">
+<!-- Search -->
+<div class="col-span-1 md:col-span-2 lg:col-span-2 relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-sm focus:ring-1 focus:ring-primary focus:border-primary placeholder:text-on-surface-variant/70 text-on-surface" placeholder="Search caller, phone, issue..." type="text"/>
+</div>
+<!-- Date Filter -->
+<div class="col-span-1">
+<select class="w-full py-2 px-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-sm focus:ring-1 focus:ring-primary focus:border-primary text-on-surface">
+<option>Today</option>
+<option>Yesterday</option>
+<option>Last 7 Days</option>
+<option>This Month</option>
+<option>Custom Range...</option>
+</select>
+</div>
+<!-- Status Filter -->
+<div class="col-span-1">
+<select class="w-full py-2 px-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-sm focus:ring-1 focus:ring-primary focus:border-primary text-on-surface">
+<option>All Clients</option>
+<option>New Client</option>
+<option>Existing Client</option>
+</select>
+</div>
+<!-- Priority Filter -->
+<div class="col-span-1">
+<select class="w-full py-2 px-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-sm focus:ring-1 focus:ring-primary focus:border-primary text-on-surface">
+<option>All Priorities</option>
+<option>Urgent</option>
+<option>Normal</option>
+</select>
+</div>
+<!-- Callback Filter -->
+<div class="col-span-1">
+<select class="w-full py-2 px-3 bg-surface-container-lowest border border-outline-variant rounded-lg text-sm focus:ring-1 focus:ring-primary focus:border-primary text-on-surface">
+<option>All Callbacks</option>
+<option>Pending</option>
+<option>Completed</option>
+<option>Not Required</option>
+</select>
+</div>
+</div>
+<!-- Data Table Glassmorphism Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm whitespace-nowrap">
+<thead class="bg-surface-container-low border-b border-outline-variant/40 text-on-surface-variant font-label">
+<tr>
+<th class="px-6 py-4 font-semibold">Time</th>
+<th class="px-6 py-4 font-semibold">Caller Info</th>
+<th class="px-6 py-4 font-semibold">Client Status</th>
+<th class="px-6 py-4 font-semibold">Case / Issue</th>
+<th class="px-6 py-4 font-semibold">Priority</th>
+<th class="px-6 py-4 font-semibold">Callback</th>
+<th class="px-6 py-4 font-semibold text-right">Details</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/50 transition-colors cursor-pointer group">
+<td class="px-6 py-4 align-top">
+<div class="font-medium">10:42 AM</div>
+<div class="text-xs text-on-surface-variant mt-0.5">Oct 24, 2023</div>
+</td>
+<td class="px-6 py-4 align-top">
+<div class="font-semibold text-primary group-hover:underline">Eleanor Vance</div>
+<div class="text-xs text-on-surface-variant mt-0.5">(555) 234-9876</div>
+</td>
+<td class="px-6 py-4 align-top">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-primary-container text-on-primary-container">
+                                            New Client
+                                        </span>
+</td>
+<td class="px-6 py-4 align-top max-w-xs whitespace-normal">
+<div class="font-semibold">Personal Injury</div>
+<div class="text-xs text-on-surface-variant mt-0.5 line-clamp-2">Car accident on I-95 yesterday. Seeking representation for medical bills and lost wages.</div>
+</td>
+<td class="px-6 py-4 align-top">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-tertiary-container/30 text-tertiary">
+<span class="material-symbols-outlined text-[14px]">local_fire_department</span>
+                                            Urgent
+                                        </span>
+</td>
+<td class="px-6 py-4 align-top">
+<span class="inline-flex items-center gap-1 text-xs font-medium text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+                                            Pending
+                                        </span>
+</td>
+<td class="px-6 py-4 align-top text-right text-xs text-on-surface-variant">
+<div>04m 12s</div>
+<div class="mt-0.5">English</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/50 transition-colors cursor-pointer group">
+<td class="px-6 py-4 align-top">
+<div class="font-medium">09:15 AM</div>
+<div class="text-xs text-on-surface-variant mt-0.5">Oct 24, 2023</div>
+</td>
+<td class="px-6 py-4 align-top">
+<div class="font-semibold text-primary group-hover:underline">Marcus Thorne</div>
+<div class="text-xs text-on-surface-variant mt-0.5">(555) 876-1234</div>
+</td>
+<td class="px-6 py-4 align-top">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-secondary-container text-on-secondary-container">
+                                            Existing
+                                        </span>
+</td>
+<td class="px-6 py-4 align-top max-w-xs whitespace-normal">
+<div class="font-semibold">Estate Planning</div>
+<div class="text-xs text-on-surface-variant mt-0.5 line-clamp-2">Calling to update beneficiaries on existing trust document. Needs appointment.</div>
+</td>
+<td class="px-6 py-4 align-top">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-surface-variant text-on-surface-variant">
+                                            Normal
+                                        </span>
+</td>
+<td class="px-6 py-4 align-top">
+<span class="inline-flex items-center gap-1 text-xs font-medium text-secondary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                            Completed
+                                        </span>
+</td>
+<td class="px-6 py-4 align-top text-right text-xs text-on-surface-variant">
+<div>02m 45s</div>
+<div class="mt-0.5">English</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between px-6 py-4 border-t border-outline-variant/40 bg-surface-container-low">
+<div class="text-sm text-on-surface-variant">
+                            Showing <span class="font-medium text-on-surface">1</span> to <span class="font-medium text-on-surface">10</span> of <span class="font-medium text-on-surface">42</span> results
+                        </div>
+<div class="flex gap-2">
+<button class="px-3 py-1 rounded border border-outline-variant text-sm text-on-surface-variant hover:bg-surface-variant transition-colors disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1 rounded border border-outline-variant text-sm text-on-surface-variant hover:bg-surface-variant transition-colors">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

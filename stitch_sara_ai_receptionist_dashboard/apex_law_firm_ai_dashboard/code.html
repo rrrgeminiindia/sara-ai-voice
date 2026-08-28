@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Apex Law Firm - Overview Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#faf5ee",
+                        "primary-fixed-dim": "#f0a878",
+                        "error-container": "#fce4e0",
+                        "tertiary-fixed": "#fce0e0",
+                        "tertiary": "#8c3c3c",
+                        "inverse-primary": "#f0a878",
+                        "primary-fixed": "#fbe8d8",
+                        "on-tertiary-fixed-variant": "#6e3030",
+                        "secondary-fixed-dim": "#cec6be",
+                        "on-error": "#ffffff",
+                        "on-background": "#3a302a",
+                        "tertiary-container": "#d47070",
+                        "secondary-container": "#eae2da",
+                        "on-error-container": "#7a1a10",
+                        "on-primary-fixed-variant": "#8a4518",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e6e0d6",
+                        "surface-tint": "#c2652a",
+                        "on-tertiary-fixed": "#2e1515",
+                        "surface-container": "#f2ece4",
+                        "inverse-on-surface": "#faf5ee",
+                        "primary-container": "#e08850",
+                        "secondary": "#78706a",
+                        "secondary-fixed": "#eae2da",
+                        "on-secondary": "#ffffff",
+                        "error": "#c0392b",
+                        "tertiary-fixed-dim": "#e8a0a0",
+                        "surface": "#faf5ee",
+                        "background": "#faf5ee",
+                        "primary": "#c2652a",
+                        "on-tertiary-container": "#3a2020",
+                        "on-secondary-container": "#605850",
+                        "on-primary-container": "#fbe8d8",
+                        "surface-variant": "#ece6dc",
+                        "on-surface": "#3a302a",
+                        "inverse-surface": "#3a302a",
+                        "on-secondary-fixed-variant": "#504840",
+                        "surface-container-high": "#ece6dc",
+                        "outline": "#9a9088",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#2a2420",
+                        "outline-variant": "#d8d0c8",
+                        "on-primary-fixed": "#401a08",
+                        "surface-container-low": "#f6f0e8",
+                        "on-surface-variant": "#605850",
+                        "surface-dim": "#dcd6cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["EB Garamond", "serif"],
+                        "display": ["EB Garamond", "serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"]
+                    },
+                    boxShadow: {
+                        'soft': '0 2px 16px rgba(58, 48, 42, 0.04)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-headline { font-family: 'EB Garamond', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased flex">
+<!-- SideNavBar (JSON Component) -->
+<nav class="fixed left-0 top-0 h-full flex flex-col p-6 z-50 docked left-0 h-screen w-72 bg-surface dark:bg-surface-dim shadow-sm border-r border-outline-variant/30">
+<div class="flex items-center gap-4 mb-10">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-headline font-bold text-xl">
+                A
+            </div>
+<div>
+<h1 class="font-headline text-2xl font-bold text-on-surface dark:text-on-surface-variant leading-tight">Apex Law Firm</h1>
+<p class="text-on-surface-variant text-sm font-label">Sara: Active</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto space-y-1 pr-2">
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg font-bold scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">phone_in_talk</span>
+<span class="font-label">Calls</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+<span class="font-label">Clients</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">regulatory_logo_uk_ukca</span>
+<span class="font-label">Callbacks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">error</span>
+<span class="font-label">Urgent Matters</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">smart_toy</span>
+<span class="font-label">Sara Agent</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">library_books</span>
+<span class="font-label">Knowledge Base</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-colors hover:bg-surface-variant dark:hover:bg-on-secondary-fixed-variant rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label">Admin</span>
+</a>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant/30">
+<button class="w-full bg-primary hover:bg-primary/90 text-on-primary py-3 px-4 rounded-lg font-label font-bold flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                Schedule Call
+            </button>
+</div>
+</nav>
+<!-- TopAppBar (JSON Component) -->
+<header class="fixed top-0 right-0 left-72 h-16 flex justify-between items-center px-8 z-40 bg-surface-bright/80 backdrop-blur-md text-primary dark:text-primary-fixed-dim flat no shadows border-b border-outline-variant/20">
+<div class="flex-1 flex items-center">
+</div>
+<div class="flex items-center gap-6">
+<nav class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label font-medium text-sm" href="#">Analytics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label font-medium text-sm" href="#">Reports</a>
+</nav>
+<div class="flex items-center gap-2 border-l border-outline-variant/30 pl-6">
+<button class="text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-high rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-72 pt-24 px-8 pb-12 w-full min-h-screen">
+<div class="mb-8">
+<h2 class="font-headline text-4xl text-on-surface mb-2">Overview</h2>
+<p class="text-on-surface-variant font-body">Good morning, here is a summary of firm activity.</p>
+</div>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-10">
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/40 shadow-soft">
+<div class="flex items-start justify-between mb-2">
+<p class="text-on-surface-variant text-sm font-label font-medium">Total Calls</p>
+<span class="material-symbols-outlined text-primary text-[20px]">phone_in_talk</span>
+</div>
+<h3 class="font-headline text-3xl font-semibold text-on-surface">142</h3>
+</div>
+<div class="bg-error-container/20 rounded-xl p-5 border border-error/20 shadow-soft">
+<div class="flex items-start justify-between mb-2">
+<p class="text-error text-sm font-label font-medium">Urgent Matters</p>
+<span class="material-symbols-outlined text-error text-[20px]">error</span>
+</div>
+<h3 class="font-headline text-3xl font-semibold text-error">7</h3>
+</div>
+<div class="bg-primary-container/20 rounded-xl p-5 border border-primary/20 shadow-soft">
+<div class="flex items-start justify-between mb-2">
+<p class="text-primary-fixed-dim text-sm font-label font-medium">Callbacks</p>
+<span class="material-symbols-outlined text-primary-fixed-dim text-[20px]">regulatory_logo_uk_ukca</span>
+</div>
+<h3 class="font-headline text-3xl font-semibold text-primary-fixed-dim">12</h3>
+</div>
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/40 shadow-soft">
+<div class="flex items-start justify-between mb-2">
+<p class="text-on-surface-variant text-sm font-label font-medium">New Clients</p>
+<span class="material-symbols-outlined text-tertiary text-[20px]">person_add</span>
+</div>
+<h3 class="font-headline text-3xl font-semibold text-on-surface">24</h3>
+</div>
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/40 shadow-soft">
+<div class="flex items-start justify-between mb-2">
+<p class="text-on-surface-variant text-sm font-label font-medium">Existing Clients</p>
+<span class="material-symbols-outlined text-secondary text-[20px]">group</span>
+</div>
+<h3 class="font-headline text-3xl font-semibold text-on-surface">118</h3>
+</div>
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/40 shadow-soft">
+<div class="flex items-start justify-between mb-2">
+<p class="text-on-surface-variant text-sm font-label font-medium">Avg Duration</p>
+<span class="material-symbols-outlined text-primary text-[20px]">timer</span>
+</div>
+<h3 class="font-headline text-3xl font-semibold text-on-surface">4m 12s</h3>
+</div>
+</div>
+<!-- Main Layout: 2 Columns -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Recent Calls Table -->
+<div class="lg:col-span-2">
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/40 shadow-soft overflow-hidden">
+<div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-bright">
+<h3 class="font-headline text-2xl font-semibold text-on-surface">Recent Calls</h3>
+<button class="text-primary font-label text-sm font-medium hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container/50 border-b border-outline-variant/30">
+<th class="py-3 px-6 text-xs font-label font-semibold text-on-surface-variant uppercase tracking-wider">Time</th>
+<th class="py-3 px-6 text-xs font-label font-semibold text-on-surface-variant uppercase tracking-wider">Caller</th>
+<th class="py-3 px-6 text-xs font-label font-semibold text-on-surface-variant uppercase tracking-wider">Matter</th>
+<th class="py-3 px-6 text-xs font-label font-semibold text-on-surface-variant uppercase tracking-wider">Priority</th>
+<th class="py-3 px-6 text-xs font-label font-semibold text-on-surface-variant uppercase tracking-wider">Callback</th>
+<th class="py-3 px-6 text-xs font-label font-semibold text-on-surface-variant uppercase tracking-wider text-right">Duration</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20 font-body text-sm">
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-4 px-6 text-on-surface">09:42 AM</td>
+<td class="py-4 px-6 font-medium text-on-surface">Eleanor Vance</td>
+<td class="py-4 px-6 text-on-surface-variant">Residential Sale</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-surface-variant text-on-surface-variant">Normal</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">No</td>
+<td class="py-4 px-6 text-right text-on-surface-variant">03:15</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-4 px-6 text-on-surface">09:15 AM</td>
+<td class="py-4 px-6 font-medium text-on-surface">Marcus Thorne</td>
+<td class="py-4 px-6 text-on-surface-variant">Eviction Query</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-error/10 text-error">Urgent</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Yes</td>
+<td class="py-4 px-6 text-right text-on-surface-variant">08:42</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-4 px-6 text-on-surface">08:50 AM</td>
+<td class="py-4 px-6 font-medium text-on-surface">Sophia Rossi</td>
+<td class="py-4 px-6 text-on-surface-variant">Contract Review</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-surface-variant text-on-surface-variant">Normal</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">No</td>
+<td class="py-4 px-6 text-right text-on-surface-variant">05:20</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="py-4 px-6 text-on-surface">08:22 AM</td>
+<td class="py-4 px-6 font-medium text-on-surface">James Whitmore</td>
+<td class="py-4 px-6 text-on-surface-variant">Estate Planning</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-surface-variant text-on-surface-variant">Normal</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Yes</td>
+<td class="py-4 px-6 text-right text-on-surface-variant">02:10</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column: Urgent Matters & Pending Callbacks -->
+<div class="space-y-8">
+<!-- Urgent Matters Bento -->
+<div class="bg-error-container/10 rounded-xl border border-error/20 p-6 shadow-soft">
+<div class="flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-error">warning</span>
+<h3 class="font-headline text-2xl font-semibold text-error">Urgent Matters</h3>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-bright rounded-lg p-4 border border-error/10 shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<h4 class="font-headline font-semibold text-lg text-on-surface mb-1">1428 Elm Street Eviction</h4>
+<p class="text-sm text-on-surface-variant mb-2">Tenant threatening property damage. Immediate injunction requested.</p>
+<div class="flex justify-between items-center text-xs font-label">
+<span class="text-error font-medium">Due: 2 Hours</span>
+<button class="text-primary hover:underline">Review Details</button>
+</div>
+</div>
+<div class="bg-surface-bright rounded-lg p-4 border border-error/10 shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<h4 class="font-headline font-semibold text-lg text-on-surface mb-1">Highland Corp Breach</h4>
+<p class="text-sm text-on-surface-variant mb-2">Cease and desist letter required before close of business.</p>
+<div class="flex justify-between items-center text-xs font-label">
+<span class="text-error font-medium">Due: Today 5 PM</span>
+<button class="text-primary hover:underline">Review Details</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pending Callbacks List -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant/40 p-6 shadow-soft">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline text-2xl font-semibold text-on-surface">Pending Callbacks</h3>
+<span class="material-symbols-outlined text-primary-fixed-dim">regulatory_logo_uk_ukca</span>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center justify-between pb-4 border-b border-outline-variant/20 last:border-0 last:pb-0">
+<div>
+<p class="font-medium text-on-surface text-sm">Arthur Pendelton</p>
+<p class="text-xs text-on-surface-variant">Regarding Will Update</p>
+</div>
+<button class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</button>
+</li>
+<li class="flex items-center justify-between pb-4 border-b border-outline-variant/20 last:border-0 last:pb-0">
+<div>
+<p class="font-medium text-on-surface text-sm">Cynthia Hayes</p>
+<p class="text-xs text-on-surface-variant">Commercial Lease Question</p>
+</div>
+<button class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</button>
+</li>
+<li class="flex items-center justify-between pb-4 border-b border-outline-variant/20 last:border-0 last:pb-0">
+<div>
+<p class="font-medium text-on-surface text-sm">David Chen</p>
+<p class="text-xs text-on-surface-variant">New Client Inquiry</p>
+</div>
+<button class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">call</span>
+</button>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+</body></html>
