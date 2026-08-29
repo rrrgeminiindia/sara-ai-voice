@@ -18,7 +18,7 @@ export default function ClientDetailPage() {
     return (
       <div className="text-center py-20">
         <h2 className="text-xl font-semibold text-charcoal">Client not found</h2>
-        <Link href="/clients" className="text-navy mt-4 inline-block hover:underline">← Back to Clients</Link>
+        <Link href="/clients" className="text-cyan mt-4 inline-block hover:underline">← Back to Clients</Link>
       </div>
     );
   }
@@ -42,8 +42,8 @@ export default function ClientDetailPage() {
       {/* Client Header */}
       <div className="card p-6 mb-6">
         <div className="flex items-center gap-4">
-          <div className="w-16 h-16 rounded-full bg-navy-light flex items-center justify-center">
-            <span className="text-xl font-bold text-navy">{getInitials(client.name)}</span>
+          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-cyan/20 to-violet/20 border border-cyan/10 flex items-center justify-center">
+            <span className="text-xl font-bold text-cyan">{getInitials(client.name)}</span>
           </div>
           <div className="flex-1">
             <h1 className="text-2xl font-bold text-charcoal">{client.name}</h1>
@@ -66,7 +66,7 @@ export default function ClientDetailPage() {
               onClick={() => setActiveTab(tab.id)}
               className={`pb-3 text-sm font-medium transition-colors border-b-2 ${
                 activeTab === tab.id
-                  ? 'border-navy text-navy'
+                  ? 'border-cyan text-cyan'
                   : 'border-transparent text-muted hover:text-charcoal'
               }`}
             >
@@ -101,12 +101,12 @@ export default function ClientDetailPage() {
           <h3 className="font-semibold text-charcoal mb-4">Client Matters</h3>
           <div className="space-y-3">
             {clientCalls.map((call) => (
-              <div key={call.id} className="flex items-center justify-between p-3 rounded-lg bg-gray-50 border border-border-custom">
+              <div key={call.id} className="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-border-custom">
                 <div>
                   <p className="text-sm font-medium text-charcoal">{call.matter.type}</p>
                   <p className="text-xs text-muted">{call.matter.issue}</p>
                 </div>
-                <Link href={`/calls/${call.id}`} className="text-xs text-navy font-medium hover:underline">View</Link>
+                <Link href={`/calls/${call.id}`} className="text-xs text-cyan font-medium hover:underline">View</Link>
               </div>
             ))}
             {clientCalls.length === 0 && <p className="text-sm text-muted">No matters found.</p>}
@@ -118,7 +118,7 @@ export default function ClientDetailPage() {
         <div className="card overflow-hidden">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-border-custom bg-gray-50/50">
+              <tr className="border-b border-border-custom bg-surface-low/50">
                 <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase">Date</th>
                 <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase">Time</th>
                 <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase">Matter</th>
@@ -129,18 +129,18 @@ export default function ClientDetailPage() {
             </thead>
             <tbody className="divide-y divide-border-custom">
               {clientCalls.map((call) => (
-                <tr key={call.id} className="hover:bg-gray-50 transition-colors">
+                <tr key={call.id} className="hover:bg-white/[0.03] transition-colors duration-200">
                   <td className="px-6 py-3 text-sm text-muted">{formatDate(call.dateTime)}</td>
                   <td className="px-6 py-3 text-sm text-muted">{formatTime(call.dateTime)}</td>
                   <td className="px-6 py-3 text-sm font-medium text-charcoal">{call.matter.type}</td>
                   <td className="px-6 py-3 text-sm text-muted">{formatDuration(call.duration)}</td>
                   <td className="px-6 py-3">
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border ${call.priority === 'urgent' ? 'bg-red-50 text-status-urgent border-red-200' : 'bg-gray-50 text-gray-600 border-gray-200'}`}>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border ${call.priority === 'urgent' ? 'bg-status-urgent/10 text-status-urgent border-status-urgent/20' : 'bg-white/5 text-muted border-white/10'}`}>
                       {call.priority === 'urgent' ? 'Urgent' : 'Normal'}
                     </span>
                   </td>
                   <td className="px-6 py-3">
-                    <Link href={`/calls/${call.id}`} className="text-xs text-navy font-medium hover:underline">Details</Link>
+                    <Link href={`/calls/${call.id}`} className="text-xs text-cyan font-medium hover:underline">Details</Link>
                   </td>
                 </tr>
               ))}
@@ -153,7 +153,7 @@ export default function ClientDetailPage() {
         <div className="card overflow-hidden">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-border-custom bg-gray-50/50">
+              <tr className="border-b border-border-custom bg-surface-low/50">
                 <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase">Requested</th>
                 <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase">Category</th>
                 <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase">Preferred Time</th>
@@ -162,12 +162,12 @@ export default function ClientDetailPage() {
             </thead>
             <tbody className="divide-y divide-border-custom">
               {clientCallbacks.map((cb) => (
-                <tr key={cb.id} className="hover:bg-gray-50 transition-colors">
+                <tr key={cb.id} className="hover:bg-white/[0.03] transition-colors duration-200">
                   <td className="px-6 py-3 text-sm text-muted">{formatDate(cb.requestedAt)}</td>
                   <td className="px-6 py-3 text-sm font-medium text-charcoal">{cb.matterCategory}</td>
                   <td className="px-6 py-3 text-sm text-muted">{cb.preferredTime || '—'}</td>
                   <td className="px-6 py-3">
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border ${cb.status === 'pending' ? 'bg-amber-50 text-status-pending border-amber-200' : 'bg-green-50 text-status-complete border-green-200'}`}>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium border ${cb.status === 'pending' ? 'bg-status-pending/10 text-status-pending border-status-pending/20' : 'bg-status-complete/10 text-status-complete border-status-complete/20'}`}>
                       {cb.status.charAt(0).toUpperCase() + cb.status.slice(1)}
                     </span>
                   </td>

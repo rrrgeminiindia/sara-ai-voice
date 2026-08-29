@@ -14,8 +14,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className="bg-page min-h-screen">
+    <html lang="en" className="dark">
+      <body className="bg-page min-h-screen text-charcoal">
         <Sidebar />
         <div className="ml-[250px] min-h-screen flex flex-col">
           <Topbar />

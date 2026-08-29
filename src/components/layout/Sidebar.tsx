@@ -48,17 +48,17 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="fixed left-0 top-0 z-40 h-screen w-[250px] bg-white border-r border-border-custom flex flex-col">
+    <aside className="fixed left-0 top-0 z-40 h-screen w-[250px] bg-surface-low/90 backdrop-blur-xl border-r border-border-custom flex flex-col">
       {/* Logo & Sara Status */}
       <div className="px-5 py-5 border-b border-border-custom">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-navy rounded-lg flex items-center justify-center">
+          <div className="w-10 h-10 bg-gradient-to-br from-cyan to-violet rounded-xl flex items-center justify-center shadow-glow-cyan">
             <span className="text-white font-bold text-sm">A</span>
           </div>
           <div>
-            <h1 className="font-semibold text-charcoal text-base leading-tight">Apex Law Firm</h1>
+            <h1 className="font-semibold text-charcoal text-base leading-tight font-headline">Apex Law Firm</h1>
             <div className="flex items-center gap-1.5 mt-0.5">
-              <span className="w-2 h-2 rounded-full bg-status-complete inline-block"></span>
+              <span className="w-2 h-2 rounded-full bg-status-complete inline-block status-dot-active"></span>
               <span className="text-xs text-muted">Sara: Active</span>
             </div>
           </div>
@@ -68,9 +68,9 @@ export default function Sidebar() {
       {/* Navigation */}
       <nav className="flex-1 overflow-y-auto px-3 py-4">
         {navGroups.map((group, gi) => (
-          <div key={gi} className={cn(gi > 0 && 'mt-2 pt-2 border-t border-gray-100')}>
+          <div key={gi} className={cn(gi > 0 && 'mt-2 pt-2 border-t border-white/5')}>
             {group.label && (
-              <p className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+              <p className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted/60 font-mono">
                 {group.label}
               </p>
             )}
@@ -83,12 +83,15 @@ export default function Sidebar() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150',
+                      'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 relative',
                       active
-                        ? 'bg-navy-light text-navy'
-                        : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                        ? 'bg-cyan/10 text-cyan shadow-glow-cyan'
+                        : 'text-muted hover:bg-white/5 hover:text-charcoal'
                     )}
                   >
+                    {active && (
+                      <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-cyan rounded-r-full shadow-neon" />
+                    )}
                     <Icon size={18} strokeWidth={active ? 2 : 1.5} />
                     <span>{item.label}</span>
                   </Link>
@@ -104,12 +107,15 @@ export default function Sidebar() {
         <Link
           href="/settings"
           className={cn(
-            'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150',
+            'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 relative',
             isActive('/settings')
-              ? 'bg-navy-light text-navy'
-              : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+              ? 'bg-cyan/10 text-cyan shadow-glow-cyan'
+              : 'text-muted hover:bg-white/5 hover:text-charcoal'
           )}
         >
+          {isActive('/settings') && (
+            <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-cyan rounded-r-full shadow-neon" />
+          )}
           <Settings size={18} strokeWidth={isActive('/settings') ? 2 : 1.5} />
           <span>Settings</span>
         </Link>

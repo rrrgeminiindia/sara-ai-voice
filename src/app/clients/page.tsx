@@ -8,12 +8,12 @@ import Link from 'next/link';
 
 function StatusBadge({ variant, label }: { variant: string; label: string }) {
   const styles: Record<string, string> = {
-    'Urgent Callback': 'bg-red-50 text-status-urgent border-red-200',
-    'Pending Review': 'bg-blue-50 text-blue-700 border-blue-200',
-    'Resolved': 'bg-gray-50 text-gray-600 border-gray-200',
+    'Urgent Callback': 'bg-status-urgent/10 text-status-urgent border-status-urgent/20',
+    'Pending Review': 'bg-cyan/10 text-cyan border-cyan/20',
+    'Resolved': 'bg-white/5 text-muted border-white/10',
   };
   return (
-    <span className={`inline-flex items-center px-2.5 py-1 rounded text-xs font-semibold border ${styles[label] || 'bg-gray-50 text-gray-600 border-gray-200'}`}>
+    <span className={`inline-flex items-center px-2.5 py-1 rounded text-xs font-semibold border ${styles[label] || 'bg-white/5 text-muted border-white/10'}`}>
       {label}
     </span>
   );
@@ -36,14 +36,14 @@ export default function ClientsPage() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <p className="text-xs font-semibold text-muted uppercase tracking-wider">Directory</p>
+          <p className="text-xs font-semibold text-cyan/60 uppercase tracking-wider font-mono">Directory</p>
           <h1 className="page-title">Client Roster</h1>
         </div>
         <div className="flex gap-3">
-          <button className="px-4 py-2 border border-border-custom rounded-lg text-sm font-medium text-charcoal hover:bg-gray-50 transition-colors">
+          <button className="px-4 py-2 border border-border-custom rounded-lg text-sm font-medium text-charcoal hover:bg-white/5 hover:border-cyan/20 transition-all duration-200">
             Filter
           </button>
-          <button className="px-4 py-2 border border-border-custom rounded-lg text-sm font-medium text-charcoal hover:bg-gray-50 transition-colors">
+          <button className="px-4 py-2 border border-border-custom rounded-lg text-sm font-medium text-charcoal hover:bg-white/5 hover:border-cyan/20 transition-all duration-200">
             Export
           </button>
         </div>
@@ -53,22 +53,22 @@ export default function ClientsPage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-border-custom">
-                <th className="px-6 py-4 text-left text-sm font-semibold text-charcoal">Name</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-charcoal">Phone</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-charcoal">Latest Matter</th>
-                <th className="px-6 py-4 text-center text-sm font-semibold text-charcoal">Previous Calls</th>
-                <th className="px-6 py-4 text-center text-sm font-semibold text-charcoal">Status</th>
-                <th className="px-6 py-4 text-left text-sm font-semibold text-charcoal">Latest Contact</th>
+              <tr className="border-b border-border-custom bg-surface-low/50">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-cyan/70 uppercase tracking-wider font-mono">Name</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-cyan/70 uppercase tracking-wider font-mono">Phone</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-cyan/70 uppercase tracking-wider font-mono">Latest Matter</th>
+                <th className="px-6 py-4 text-center text-xs font-semibold text-cyan/70 uppercase tracking-wider font-mono">Previous Calls</th>
+                <th className="px-6 py-4 text-center text-xs font-semibold text-cyan/70 uppercase tracking-wider font-mono">Status</th>
+                <th className="px-6 py-4 text-left text-xs font-semibold text-cyan/70 uppercase tracking-wider font-mono">Latest Contact</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border-custom">
               {clientsWithCounts.map((client) => (
-                <tr key={client.id} className="hover:bg-gray-50 transition-colors">
+                <tr key={client.id} className="hover:bg-white/[0.03] transition-colors duration-200">
                   <td className="px-6 py-4">
                     <Link href={`/clients/${client.id}`} className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center flex-shrink-0">
-                        <span className="text-sm font-semibold text-gray-600">{getInitials(client.name)}</span>
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan/20 to-violet/20 border border-cyan/10 flex items-center justify-center flex-shrink-0">
+                        <span className="text-sm font-semibold text-cyan">{getInitials(client.name)}</span>
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-charcoal">{client.name}</p>
@@ -84,7 +84,7 @@ export default function ClientsPage() {
                     )}
                   </td>
                   <td className="px-6 py-4 text-center">
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 text-sm font-semibold text-charcoal">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white/10 text-sm font-semibold text-charcoal">
                       {client.callCount}
                     </span>
                   </td>

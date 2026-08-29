@@ -23,8 +23,8 @@ const PROVIDERS = [
     name: 'Dograh',
     description: 'Open-source voice AI platform — orchestrates the entire call pipeline',
     icon: Bot,
-    color: 'text-purple-600',
-    bgColor: 'bg-purple-50',
+    color: 'text-violet',
+    bgColor: 'bg-violet/10',
     fields: [
       { key: 'apiUrl', label: 'API URL', placeholder: 'https://app.dograh.com/api', type: 'url' },
       { key: 'apiKey', label: 'API Key', placeholder: 'dgr_...', type: 'secret' },
@@ -37,8 +37,8 @@ const PROVIDERS = [
     name: 'Deepgram',
     description: 'Nova-3 Multilingual — converts caller speech to text in real-time',
     icon: Search,
-    color: 'text-green-600',
-    bgColor: 'bg-green-50',
+    color: 'text-status-complete',
+    bgColor: 'bg-status-complete/10',
     fields: [
       { key: 'apiKey', label: 'API Key', placeholder: 'Your Deepgram API key', type: 'secret' },
     ],
@@ -48,8 +48,8 @@ const PROVIDERS = [
     name: 'Groq',
     description: "Llama 3.3 70B Versatile — Sara's brain that decides what to say",
     icon: BookOpen,
-    color: 'text-orange-600',
-    bgColor: 'bg-orange-50',
+    color: 'text-status-pending',
+    bgColor: 'bg-status-pending/10',
     fields: [
       { key: 'apiKey', label: 'API Key', placeholder: 'gsk_...', type: 'secret' },
     ],
@@ -59,8 +59,8 @@ const PROVIDERS = [
     name: 'Rime',
     description: "Silk (Eva voice) — synthesizes Sara's warm, professional voice",
     icon: Clock,
-    color: 'text-pink-600',
-    bgColor: 'bg-pink-50',
+    color: 'text-status-urgent',
+    bgColor: 'bg-status-urgent/10',
     fields: [
       { key: 'apiKey', label: 'API Key', placeholder: 'rk_live_...', type: 'secret' },
     ],
@@ -70,8 +70,8 @@ const PROVIDERS = [
     name: 'Vonage',
     description: 'Telephony provider — connects real phone numbers to Sara',
     icon: Phone,
-    color: 'text-blue-600',
-    bgColor: 'bg-blue-50',
+    color: 'text-cyan',
+    bgColor: 'bg-cyan/10',
     fields: [
       { key: 'apiKey', label: 'API Key', placeholder: 'Your Vonage API key', type: 'secret' },
       { key: 'apiSecret', label: 'API Secret', placeholder: 'Your Vonage API secret', type: 'secret' },
@@ -85,8 +85,8 @@ const PROVIDERS = [
     name: 'Supabase',
     description: 'PostgreSQL database — stores calls, clients, transcripts & knowledge base',
     icon: Database,
-    color: 'text-emerald-600',
-    bgColor: 'bg-emerald-50',
+    color: 'text-status-complete',
+    bgColor: 'bg-status-complete/10',
     fields: [
       { key: 'url', label: 'Project URL', placeholder: 'https://your-project.supabase.co', type: 'url' },
       { key: 'anonKey', label: 'Anon (Public) Key', placeholder: 'eyJhbGciOi...', type: 'secret' },
@@ -166,7 +166,7 @@ export default function SettingsPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="page-title flex items-center gap-3">
-              <Settings size={24} className="text-navy" />
+              <Settings size={24} className="text-cyan" />
               Settings
             </h1>
             <p className="page-subtitle">
@@ -175,7 +175,7 @@ export default function SettingsPage() {
           </div>
           <button
             onClick={handleSave}
-            className="flex items-center gap-2 px-5 py-2.5 bg-navy text-white text-sm font-medium rounded-lg hover:bg-navy-dark transition-colors shadow-sm"
+            className="flex items-center gap-2 px-5 py-2.5 bg-cyan text-page text-sm font-medium rounded-lg hover:bg-cyan/80 transition-colors shadow-glow-cyan"
           >
             <Save size={16} />
             Save All Keys
@@ -183,7 +183,7 @@ export default function SettingsPage() {
         </div>
 
         {saveMsg && (
-          <div className="mt-4 flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium border bg-green-50 text-green-700 border-green-200">
+          <div className="mt-4 flex items-center gap-2 px-4 py-3 rounded-lg text-sm font-medium border bg-status-complete/10 text-status-complete border-status-complete/20">
             <CheckCircle size={16} />
             {saveMsg}
           </div>
@@ -191,11 +191,11 @@ export default function SettingsPage() {
       </div>
 
       {/* Security Notice */}
-      <div className="card p-4 mb-6 flex items-start gap-3 bg-amber-50 border-amber-200">
-        <AlertTriangle size={18} className="text-amber-600 mt-0.5 flex-shrink-0" />
+      <div className="card p-4 mb-6 flex items-start gap-3 bg-status-pending/10 border-status-pending/20">
+        <AlertTriangle size={18} className="text-status-pending mt-0.5 flex-shrink-0" />
         <div>
-          <p className="text-sm font-medium text-amber-800">API keys are stored in your browser</p>
-          <p className="text-xs text-amber-600 mt-0.5">
+          <p className="text-sm font-medium text-status-pending">API keys are stored in your browser</p>
+          <p className="text-xs text-status-pending/70 mt-0.5">
             Keys are saved to localStorage. For production, connect these to your .env.local server file.
           </p>
         </div>
@@ -208,10 +208,10 @@ export default function SettingsPage() {
             const connected = isConfigured(values[p.id]);
             const Icon = p.icon;
             return (
-              <div key={p.id} className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border ${connected ? 'bg-green-50 text-green-700 border-green-200' : 'bg-gray-50 text-gray-500 border-gray-200'}`}>
+              <div key={p.id} className={`flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border ${connected ? 'bg-status-complete/10 text-status-complete border-status-complete/20' : 'bg-white/5 text-muted border-white/10'}`}>
                 <Icon size={14} />
                 {p.name}
-                {connected ? <CheckCircle size={12} className="text-green-500" /> : <span className="w-2.5 h-2.5 rounded-full bg-gray-300" />}
+                {connected ? <CheckCircle size={12} className="text-status-complete" /> : <span className="w-2.5 h-2.5 rounded-full bg-white/20" />}
               </div>
             );
           })}
@@ -227,8 +227,8 @@ export default function SettingsPage() {
           const vals = values[provider.id] || {};
 
           return (
-            <div key={provider.id} className={`card overflow-hidden ${connected ? 'border-green-200' : ''}`}>
-              <button onClick={() => toggleExpand(provider.id)} className="w-full flex items-center justify-between px-6 py-4 hover:bg-gray-50 transition-colors text-left">
+            <div key={provider.id} className={`card overflow-hidden ${connected ? 'border-status-complete/20' : ''}`}>
+              <button onClick={() => toggleExpand(provider.id)} className="w-full flex items-center justify-between px-6 py-4 hover:bg-white/[0.03] transition-colors text-left">
                 <div className="flex items-center gap-4">
                   <div className={`w-10 h-10 rounded-lg ${provider.bgColor} flex items-center justify-center`}>
                     <Icon size={20} className={provider.color} />
@@ -236,18 +236,18 @@ export default function SettingsPage() {
                   <div>
                     <div className="flex items-center gap-2">
                       <h3 className="text-sm font-semibold text-charcoal">{provider.name}</h3>
-                      <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full border ${connected ? 'text-green-600 bg-green-50 border-green-200' : 'text-gray-400 bg-gray-50 border-gray-200'}`}>
+                      <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full border ${connected ? 'text-status-complete bg-status-complete/10 border-status-complete/20' : 'text-muted bg-white/5 border-white/10'}`}>
                         {connected ? 'Connected' : 'Not configured'}
                       </span>
                     </div>
                     <p className="text-xs text-muted mt-0.5">{provider.description}</p>
                   </div>
                 </div>
-                <span className="text-gray-400">{isOpen ? '▼' : '▶'}</span>
+                <span className="text-muted">{isOpen ? '▼' : '▶'}</span>
               </button>
 
               {isOpen && (
-                <div className="px-6 pb-5 pt-1 border-t border-border-custom bg-gray-50/50">
+                <div className="px-6 pb-5 pt-1 border-t border-border-custom bg-surface-low/50">
                   <div className="space-y-4 mt-4">
                     {provider.fields.map((field) => {
                       const fid = provider.id + '.' + field.key;
@@ -257,7 +257,7 @@ export default function SettingsPage() {
 
                       return (
                         <div key={field.key}>
-                          <label htmlFor={fid} className="block text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1.5">
+                          <label htmlFor={fid} className="block text-xs font-semibold text-muted uppercase tracking-wider mb-1.5">
                             {field.label}
                           </label>
                           <div className="relative">
@@ -267,10 +267,10 @@ export default function SettingsPage() {
                               value={val}
                               onChange={(e) => updateField(provider.id, field.key, e.target.value)}
                               placeholder={field.placeholder}
-                              className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-lg text-sm text-charcoal placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition-all font-mono"
+                              className="w-full px-4 py-2.5 bg-surface-low border border-border-custom rounded-lg text-sm text-charcoal placeholder-muted/40 focus:outline-none focus:ring-2 focus:ring-cyan/30 focus:border-cyan/40 transition-all font-mono"
                             />
                             {isSecret && (
-                              <button type="button" onClick={() => toggleVisible(fid)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                              <button type="button" onClick={() => toggleVisible(fid)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-cyan">
                                 {shown ? <EyeOff size={16} /> : <Eye size={16} />}
                               </button>
                             )}
@@ -288,7 +288,7 @@ export default function SettingsPage() {
 
       {/* Bottom Save */}
       <div className="mt-8 flex justify-end">
-        <button onClick={handleSave} className="flex items-center gap-2 px-6 py-3 bg-navy text-white text-sm font-medium rounded-lg hover:bg-navy-dark transition-colors shadow-sm">
+        <button onClick={handleSave} className="flex items-center gap-2 px-6 py-3 bg-cyan text-page text-sm font-medium rounded-lg hover:bg-cyan/80 transition-colors shadow-glow-cyan">
           <Save size={16} />
           Save All Keys
         </button>

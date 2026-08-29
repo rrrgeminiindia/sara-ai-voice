@@ -57,11 +57,11 @@ export default function KnowledgeBasePage() {
   ];
 
   const categoryColors: Record<string, string> = {
-    Pricing: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    Procedure: 'bg-blue-50 text-blue-700 border-blue-200',
-    Policy: 'bg-purple-50 text-purple-700 border-purple-200',
-    Staffing: 'bg-amber-50 text-amber-700 border-amber-200',
-    General: 'bg-gray-50 text-gray-600 border-gray-200',
+    Pricing: 'bg-status-complete/10 text-status-complete border-status-complete/20',
+    Procedure: 'bg-cyan/10 text-cyan border-cyan/20',
+    Policy: 'bg-violet/10 text-violet border-violet/20',
+    Staffing: 'bg-status-pending/10 text-status-pending border-status-pending/20',
+    General: 'bg-white/5 text-muted border-white/10',
   };
 
   return (
@@ -87,7 +87,7 @@ export default function KnowledgeBasePage() {
                   value={newContent}
                   onChange={(e) => setNewContent(e.target.value)}
                   placeholder="e.g., 'If a client asks about family law consultation fees, inform them the initial consultation is $250.'"
-                  className="w-full h-32 px-3 py-2 bg-white rounded-lg border border-border-custom text-sm text-charcoal placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-navy/20 resize-none"
+                  className="w-full h-32 px-3 py-2 bg-surface-low rounded-lg border border-border-custom text-sm text-charcoal placeholder:text-muted/40 focus:outline-none focus:ring-2 focus:ring-cyan/30 resize-none"
                 />
               </div>
 
@@ -97,7 +97,7 @@ export default function KnowledgeBasePage() {
                   <select
                     value={newType}
                     onChange={(e) => setNewType(e.target.value as 'permanent' | 'temporary')}
-                    className="w-full h-9 px-3 bg-white rounded-lg border border-border-custom text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-navy/20 cursor-pointer"
+                    className="w-full h-9 px-3 bg-surface-low rounded-lg border border-border-custom text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-cyan/30 cursor-pointer"
                   >
                     <option value="permanent">Permanent</option>
                     <option value="temporary">Temporary</option>
@@ -108,7 +108,7 @@ export default function KnowledgeBasePage() {
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value)}
-                    className="w-full h-9 px-3 bg-white rounded-lg border border-border-custom text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-navy/20 cursor-pointer"
+                    className="w-full h-9 px-3 bg-surface-low rounded-lg border border-border-custom text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-cyan/30 cursor-pointer"
                   >
                     <option value="Pricing">Pricing</option>
                     <option value="Procedure">Procedure</option>
@@ -126,7 +126,7 @@ export default function KnowledgeBasePage() {
                     type="date"
                     value={newEffective}
                     onChange={(e) => setNewEffective(e.target.value)}
-                    className="w-full h-9 px-3 bg-white rounded-lg border border-border-custom text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-navy/20"
+                    className="w-full h-9 px-3 bg-surface-low rounded-lg border border-border-custom text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-cyan/30"
                   />
                 </div>
                 <div>
@@ -135,7 +135,7 @@ export default function KnowledgeBasePage() {
                     type="date"
                     value={newExpiry}
                     onChange={(e) => setNewExpiry(e.target.value)}
-                    className="w-full h-9 px-3 bg-white rounded-lg border border-border-custom text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-navy/20"
+                    className="w-full h-9 px-3 bg-surface-low rounded-lg border border-border-custom text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-cyan/30"
                   />
                 </div>
               </div>
@@ -143,7 +143,7 @@ export default function KnowledgeBasePage() {
               <button
                 onClick={handleAddEntry}
                 disabled={!newContent.trim()}
-                className="w-full py-2.5 bg-navy text-white rounded-lg text-sm font-medium hover:bg-navy-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full py-2.5 bg-cyan text-page rounded-lg text-sm font-medium hover:bg-cyan/80 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-glow-cyan"
               >
                 <Plus size={16} /> Add to Knowledge Base
               </button>
@@ -155,14 +155,14 @@ export default function KnowledgeBasePage() {
         <div className="lg:col-span-3">
           {/* Filter tabs + Search */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <div className="flex gap-1 bg-gray-100 rounded-lg p-1">
+            <div className="flex gap-1 bg-white/5 rounded-lg p-1 border border-border-custom">
               {filters.map((f) => (
                 <button
                   key={f.id}
                   onClick={() => setActiveFilter(f.id)}
                   className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                     activeFilter === f.id
-                      ? 'bg-white text-charcoal shadow-sm'
+                      ? 'bg-cyan/15 text-cyan shadow-sm'
                       : 'text-muted hover:text-charcoal'
                   }`}
                 >
@@ -171,13 +171,13 @@ export default function KnowledgeBasePage() {
               ))}
             </div>
             <div className="relative">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted/60" />
               <input
                 type="text"
                 placeholder="Search knowledge..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-48 h-8 pl-8 pr-3 bg-white rounded-lg border border-border-custom text-xs placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-navy/20"
+                className="w-48 h-8 pl-8 pr-3 bg-surface-low rounded-lg border border-border-custom text-xs placeholder:text-muted/40 focus:outline-none focus:ring-2 focus:ring-cyan/30"
               />
             </div>
           </div>
@@ -196,14 +196,14 @@ export default function KnowledgeBasePage() {
                       {entry.category}
                     </span>
                     <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${
-                      entry.type === 'permanent' ? 'bg-gray-100 text-gray-600 border-gray-200' : 'bg-amber-50 text-amber-700 border-amber-200'
+                      entry.type === 'permanent' ? 'bg-white/10 text-muted border-white/10' : 'bg-status-pending/10 text-status-pending border-status-pending/20'
                     }`}>
                       {entry.type}
                     </span>
                     <span className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase border ${
-                      entry.status === 'active' ? 'bg-green-50 text-status-complete border-green-200'
-                      : entry.status === 'expired' ? 'bg-red-50 text-status-urgent border-red-200'
-                      : 'bg-gray-50 text-gray-500 border-gray-200'
+                      entry.status === 'active' ? 'bg-status-complete/10 text-status-complete border-status-complete/20'
+                      : entry.status === 'expired' ? 'bg-status-urgent/10 text-status-urgent border-status-urgent/20'
+                      : 'bg-white/5 text-muted border-white/10'
                     }`}>
                       {entry.status}
                     </span>

@@ -6,9 +6,9 @@ import Link from 'next/link';
 
 function SeverityBadge({ severity }: { severity: string }) {
   const styles: Record<string, { bg: string; text: string; label: string }> = {
-    critical: { bg: 'bg-red-100', text: 'text-status-urgent', label: '! CRITICAL' },
-    high: { bg: 'bg-amber-100', text: 'text-status-pending', label: '△ HIGH' },
-    standard: { bg: 'bg-gray-100', text: 'text-gray-600', label: '◎ STANDARD' },
+    critical: { bg: 'bg-status-urgent/15', text: 'text-status-urgent', label: '! CRITICAL' },
+    high: { bg: 'bg-status-pending/15', text: 'text-status-pending', label: '△ HIGH' },
+    standard: { bg: 'bg-white/10', text: 'text-muted', label: '◎ STANDARD' },
   };
   const s = styles[severity] || styles.standard;
   return (
@@ -32,7 +32,7 @@ export default function UrgentMattersPage() {
           <h1 className="page-title">Active Critical Matters</h1>
           <p className="page-subtitle">Prioritized queue requiring immediate attorney review.</p>
         </div>
-        <button className="px-4 py-2 border border-border-custom rounded-lg text-sm font-medium text-charcoal hover:bg-gray-50 transition-colors">
+        <button className="px-4 py-2 border border-border-custom rounded-lg text-sm font-medium text-charcoal hover:bg-white/5 hover:border-cyan/20 transition-all duration-200">
           Filter
         </button>
       </div>
@@ -44,7 +44,7 @@ export default function UrgentMattersPage() {
             ? 'border-l-status-urgent'
             : matter.severity === 'high'
             ? 'border-l-status-pending'
-            : 'border-l-gray-300';
+            : 'border-l-white/20';
 
           return (
             <div key={matter.id} className={`card p-0 overflow-hidden border-l-4 ${borderColor}`}>
@@ -62,7 +62,7 @@ export default function UrgentMattersPage() {
                 </div>
 
                 {/* Right: Metadata + Action */}
-                <div className="lg:w-[260px] bg-gray-50/50 p-6 flex flex-col gap-3 border-l border-border-custom">
+                <div className="lg:w-[260px] bg-surface-low/50 p-6 flex flex-col gap-3 border-l border-border-custom">
                   <div className="flex items-center gap-2 text-sm text-muted">
                     <Clock size={14} />
                     <span>Time</span>
@@ -84,8 +84,8 @@ export default function UrgentMattersPage() {
                     href={`/calls/${matter.callId}`}
                     className={`mt-2 w-full py-2.5 rounded-lg text-sm font-medium text-center transition-colors flex items-center justify-center gap-2 ${
                       matter.severity === 'critical'
-                        ? 'bg-navy text-white hover:bg-navy-dark'
-                        : 'border border-border-custom text-charcoal hover:bg-gray-100'
+                        ? 'bg-cyan text-page hover:bg-cyan/80 shadow-glow-cyan'
+                        : 'border border-border-custom text-charcoal hover:bg-white/10'
                     }`}
                   >
                     View Intake →
@@ -98,7 +98,7 @@ export default function UrgentMattersPage() {
       </div>
 
       {/* Disclaimer */}
-      <div className="mt-8 flex items-start gap-2 text-xs text-muted bg-gray-50 rounded-lg p-4 border border-border-custom">
+      <div className="mt-8 flex items-start gap-2 text-xs text-muted bg-white/5 rounded-lg p-4 border border-border-custom">
         <Info size={16} className="flex-shrink-0 mt-0.5" />
         <p>Sara marks matters urgent based on caller-provided information; this does not guarantee attorney availability.</p>
       </div>

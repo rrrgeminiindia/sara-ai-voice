@@ -16,12 +16,12 @@ function KPICard({ title, value, icon: Icon, accent }: {
   accent?: string;
 }) {
   return (
-    <div className="card p-5 flex flex-col gap-2">
+    <div className="card card-hover p-5 flex flex-col gap-2 group">
       <div className="flex items-center justify-between">
         <span className={`text-sm font-medium ${accent || 'text-muted'}`}>{title}</span>
-        <Icon size={18} className={accent || 'text-gray-400'} />
+        <Icon size={18} className={`${accent || 'text-muted/60'} group-hover:drop-shadow-[0_0_8px_rgba(0,212,255,0.3)] transition-all duration-300`} />
       </div>
-      <span className={`text-3xl font-bold ${accent || 'text-charcoal'}`}>{value}</span>
+      <span className={`text-3xl font-bold font-headline ${accent || 'text-charcoal'}`}>{value}</span>
     </div>
   );
 }
@@ -29,12 +29,12 @@ function KPICard({ title, value, icon: Icon, accent }: {
 // Status Badge Component
 function StatusBadge({ variant, label }: { variant: string; label: string }) {
   const styles: Record<string, string> = {
-    urgent: 'bg-red-50 text-status-urgent border-red-200',
-    pending: 'bg-amber-50 text-status-pending border-amber-200',
-    completed: 'bg-green-50 text-status-complete border-green-200',
-    normal: 'bg-gray-50 text-gray-600 border-gray-200',
-    new: 'bg-blue-50 text-blue-700 border-blue-200',
-    existing: 'bg-gray-50 text-gray-600 border-gray-200',
+    urgent: 'bg-status-urgent/10 text-status-urgent border-status-urgent/20',
+    pending: 'bg-status-pending/10 text-status-pending border-status-pending/20',
+    completed: 'bg-status-complete/10 text-status-complete border-status-complete/20',
+    normal: 'bg-white/5 text-muted border-white/10',
+    new: 'bg-cyan/10 text-cyan border-cyan/20',
+    existing: 'bg-white/5 text-muted border-white/10',
   };
 
   return (
@@ -66,7 +66,7 @@ export default function OverviewPage() {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
         <KPICard title="Total Calls" value={totalCalls} icon={Phone} />
         <KPICard title="Urgent Matters" value={urgentCount} icon={AlertTriangle} accent="text-status-urgent" />
-        <KPICard title="Callbacks" value={pendingCallbacks} icon={PhoneForwarded} accent="text-navy" />
+        <KPICard title="Callbacks" value={pendingCallbacks} icon={PhoneForwarded} accent="text-cyan" />
         <KPICard title="New Clients" value={newClients} icon={UserPlus} />
         <KPICard title="Existing Clients" value={existingClients} icon={Users} />
         <KPICard title="Avg Duration" value={formatDuration(avgDuration)} icon={Clock} />
@@ -78,28 +78,28 @@ export default function OverviewPage() {
         <div className="lg:col-span-2">
           <div className="card overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-border-custom">
-              <h2 className="text-lg font-semibold text-charcoal">Recent Calls</h2>
-              <Link href="/calls" className="text-sm font-medium text-navy hover:text-navy-dark transition-colors">
+              <h2 className="text-lg font-semibold text-charcoal font-headline">Recent Calls</h2>
+              <Link href="/calls" className="text-sm font-medium text-cyan hover:text-cyan-dark hover:underline transition-colors">
                 View All
               </Link>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="border-b border-border-custom">
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">Time</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">Caller</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">Matter</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">Priority</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">Callback</th>
-                    <th className="px-6 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">Duration</th>
+                  <tr className="border-b border-border-custom bg-surface-low/50">
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-cyan/70 uppercase tracking-wider font-mono">Time</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-cyan/70 uppercase tracking-wider font-mono">Caller</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-cyan/70 uppercase tracking-wider font-mono">Matter</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-cyan/70 uppercase tracking-wider font-mono">Priority</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-cyan/70 uppercase tracking-wider font-mono">Callback</th>
+                    <th className="px-6 py-3 text-left text-xs font-semibold text-cyan/70 uppercase tracking-wider font-mono">Duration</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border-custom">
                   {recentCalls.map((call) => (
                     <tr
                       key={call.id}
-                      className="hover:bg-gray-50 cursor-pointer transition-colors"
+                      className="hover:bg-white/[0.03] cursor-pointer transition-colors duration-200"
                       onClick={() => window.location.href = `/calls/${call.id}`}
                     >
                       <td className="px-6 py-4 text-sm text-muted whitespace-nowrap">{formatTime(call.dateTime)}</td>
@@ -121,24 +121,24 @@ export default function OverviewPage() {
         {/* Right: Urgent + Callbacks */}
         <div className="space-y-6">
           {/* Urgent Matters */}
-          <div className="card overflow-hidden">
-            <div className="px-5 py-4 border-b border-border-custom">
-              <h2 className="text-lg font-semibold text-status-urgent flex items-center gap-2">
-                <AlertTriangle size={18} />
+          <div className="card overflow-hidden border-status-urgent/20">
+            <div className="px-5 py-4 border-b border-border-custom bg-status-urgent/5">
+              <h2 className="text-lg font-semibold text-status-urgent flex items-center gap-2 font-headline">
+                <AlertTriangle size={18} className="drop-shadow-[0_0_6px_rgba(244,63,94,0.4)]" />
                 Urgent Matters
               </h2>
             </div>
             <div className="divide-y divide-border-custom">
               {urgentMatters.slice(0, 3).map((matter) => (
-                <div key={matter.id} className="px-5 py-4">
+                <div key={matter.id} className="px-5 py-4 hover:bg-white/[0.02] transition-colors duration-200">
                   <h3 className="font-semibold text-charcoal text-sm">{matter.property}</h3>
-                  <p className="text-sm text-charcoal mt-0.5">{matter.issue}</p>
+                  <p className="text-sm text-charcoal/80 mt-0.5">{matter.issue}</p>
                   <p className="text-xs text-muted mt-1 line-clamp-2">{matter.description}</p>
                   <div className="flex items-center justify-between mt-3">
                     <span className="text-xs font-medium text-status-urgent">Due: {matter.timeSinceCall}</span>
                     <Link
                       href={`/calls/${matter.callId}`}
-                      className="text-xs font-medium text-navy hover:text-navy-dark transition-colors"
+                      className="text-xs font-medium text-cyan hover:text-cyan/80 hover:underline transition-colors"
                     >
                       Review Details
                     </Link>
@@ -151,17 +151,17 @@ export default function OverviewPage() {
           {/* Pending Callbacks */}
           <div className="card overflow-hidden">
             <div className="px-5 py-4 border-b border-border-custom">
-              <h2 className="text-lg font-semibold text-charcoal">Pending Callbacks</h2>
+              <h2 className="text-lg font-semibold text-charcoal font-headline">Pending Callbacks</h2>
             </div>
             <div className="divide-y divide-border-custom">
               {pendingCbs.map((cb) => (
-                <div key={cb.id} className="px-5 py-3 flex items-center justify-between">
+                <div key={cb.id} className="px-5 py-3 flex items-center justify-between hover:bg-white/[0.02] transition-colors duration-200">
                   <div>
                     <p className="text-sm font-medium text-charcoal">{cb.clientName}</p>
                     <p className="text-xs text-muted">{cb.matterCategory}</p>
                   </div>
-                  <button className="w-8 h-8 rounded-full bg-navy-light flex items-center justify-center hover:bg-navy/10 transition-colors">
-                    <Phone size={14} className="text-navy" />
+                  <button className="w-8 h-8 rounded-full bg-cyan/10 border border-cyan/20 flex items-center justify-center hover:bg-cyan/20 hover:shadow-glow-cyan transition-all duration-300">
+                    <Phone size={14} className="text-cyan" />
                   </button>
                 </div>
               ))}

@@ -8,12 +8,12 @@ import { formatDateTime, formatDuration } from '@/lib/utils';
 
 function StatusBadge({ variant, label }: { variant: string; label: string }) {
   const styles: Record<string, string> = {
-    urgent: 'bg-red-50 text-status-urgent border-red-200',
-    pending: 'bg-amber-50 text-status-pending border-amber-200',
-    completed: 'bg-green-50 text-status-complete border-green-200',
-    normal: 'bg-gray-50 text-gray-600 border-gray-200',
-    new: 'bg-blue-50 text-blue-700 border-blue-200',
-    existing: 'bg-gray-50 text-gray-600 border-gray-200',
+    urgent: 'bg-status-urgent/10 text-status-urgent border-status-urgent/20',
+    pending: 'bg-status-pending/10 text-status-pending border-status-pending/20',
+    completed: 'bg-status-complete/10 text-status-complete border-status-complete/20',
+    normal: 'bg-white/5 text-muted border-white/10',
+    new: 'bg-cyan/10 text-cyan border-cyan/20',
+    existing: 'bg-white/5 text-muted border-white/10',
   };
   return (
     <span className={`inline-flex items-center px-2.5 py-1 rounded text-xs font-semibold border ${styles[variant] || styles.normal}`}>
@@ -30,7 +30,7 @@ export default function CallDetailPage() {
     return (
       <div className="text-center py-20">
         <h2 className="text-xl font-semibold text-charcoal">Call not found</h2>
-        <Link href="/calls" className="text-navy mt-4 inline-block hover:underline">← Back to Calls</Link>
+        <Link href="/calls" className="text-cyan mt-4 inline-block hover:underline">← Back to Calls</Link>
       </div>
     );
   }
@@ -54,10 +54,10 @@ export default function CallDetailPage() {
             <h1 className="text-2xl font-bold text-charcoal">Caller: {call.callerName}</h1>
           </div>
           <div className="flex gap-3">
-            <button className="px-4 py-2 border border-border-custom rounded-lg text-sm font-medium text-charcoal hover:bg-gray-50 transition-colors flex items-center gap-2">
+            <button className="px-4 py-2 border border-border-custom rounded-lg text-sm font-medium text-charcoal hover:bg-white/5 hover:border-cyan/20 transition-all duration-200 flex items-center gap-2">
               <FileText size={16} /> Export PDF
             </button>
-            <button className="px-4 py-2 bg-navy text-white rounded-lg text-sm font-medium hover:bg-navy-dark transition-colors flex items-center gap-2">
+            <button className="px-4 py-2 bg-cyan text-page rounded-lg text-sm font-medium hover:bg-cyan/80 transition-colors flex items-center gap-2 shadow-glow-cyan">
               <PhoneIcon size={16} /> Transfer to Attorney
             </button>
           </div>
@@ -69,7 +69,7 @@ export default function CallDetailPage() {
         {/* Caller Info */}
         <div className="card p-5">
           <h3 className="text-sm font-semibold text-charcoal flex items-center gap-2 mb-4">
-            <User size={16} className="text-navy" /> Caller Info
+            <User size={16} className="text-cyan" /> Caller Info
           </h3>
           <div className="space-y-3">
             <div>
@@ -90,7 +90,7 @@ export default function CallDetailPage() {
         {/* Matter */}
         <div className="card p-5">
           <h3 className="text-sm font-semibold text-charcoal flex items-center gap-2 mb-4">
-            <Briefcase size={16} className="text-navy" /> Matter
+            <Briefcase size={16} className="text-cyan" /> Matter
           </h3>
           <div className="space-y-3">
             {call.matter.property && (
@@ -117,7 +117,7 @@ export default function CallDetailPage() {
         {/* Callback */}
         <div className="card p-5">
           <h3 className="text-sm font-semibold text-charcoal flex items-center gap-2 mb-4">
-            <PhoneForwarded size={16} className="text-navy" /> Callback
+            <PhoneForwarded size={16} className="text-cyan" /> Callback
           </h3>
           <div className="space-y-3">
             <div>
@@ -152,7 +152,7 @@ export default function CallDetailPage() {
                 <div key={i} className={`flex gap-3 ${entry.speaker === 'caller' ? 'flex-row-reverse' : ''}`}>
                   {/* Avatar */}
                   <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${
-                    entry.speaker === 'sara' ? 'bg-navy' : 'bg-gray-200'
+                    entry.speaker === 'sara' ? 'bg-gradient-to-br from-cyan to-violet shadow-glow-cyan' : 'bg-white/15'
                   }`}>
                     <span className="text-xs font-bold text-white">
                       {entry.speaker === 'sara' ? 'S' : call.callerName.split(' ').map(n => n[0]).join('')}
@@ -167,8 +167,8 @@ export default function CallDetailPage() {
                     </div>
                     <div className={`p-3.5 rounded-xl text-sm leading-relaxed ${
                       entry.speaker === 'sara'
-                        ? 'bg-gray-50 text-charcoal rounded-tl-sm'
-                        : 'bg-navy text-white rounded-tr-sm'
+                        ? 'bg-white/5 text-charcoal rounded-tl-sm'
+                        : 'bg-cyan/15 text-charcoal rounded-tr-sm border border-cyan/10'
                     }`}>
                       {entry.text}
                     </div>
@@ -181,9 +181,9 @@ export default function CallDetailPage() {
 
         {/* AI Summary */}
         <div>
-          <div className="card p-5 border-l-4 border-l-navy">
+          <div className="card p-5 border-l-4 border-l-cyan">
             <h3 className="text-base font-semibold text-charcoal flex items-center gap-2 mb-1">
-              <Sparkles size={18} className="text-navy" /> AI Summary
+              <Sparkles size={18} className="text-cyan" /> AI Summary
             </h3>
             <p className="text-xs text-muted mb-4">Generated from call transcript</p>
             <div className="text-sm text-charcoal leading-relaxed whitespace-pre-line">
